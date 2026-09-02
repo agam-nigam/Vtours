@@ -1,0 +1,26 @@
+<% layout("./layouts/boilerplate") %>
+
+    <div class="row mt-2">
+        <div class="col-3 mx-auto">
+            <div class="form-tabs">
+                <h2 class="form-tab-links active-link">Login</h2>
+                <h2 class="form-tab-links">
+                    <a href="/users/signup" class="tab-link inactive-link">
+                        Sign Up
+                    </a>
+                </h2>
+            </div>
+            <form action="/users/login" method="POST" class="needs-validation" novalidate>
+
+                <label for="username" class="form-label mt-2 mb-0">Username:</label>
+                <input type="text" name="username" id="username" class="form-control " placeholder="Enter username"
+                    required />
+
+                <label for="password" class="form-label mt-3 mb-0">Password:</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Enter password"
+                    required />
+
+                <button class="btn btn-outline-success mt-4">Login</button>
+            </form>
+        </div>
+    </div>

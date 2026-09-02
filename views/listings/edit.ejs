@@ -1,0 +1,84 @@
+<% layout("./layouts/boilerplate") %>
+
+
+<div class="row">
+    <div class="cols col-6 offset-3">
+            <h2>Edit details for <%= listing.title %></h2>
+
+            <form method="POST" 
+                action="/listings/<%= listing._id %>?_method=PUT" 
+                novalidate 
+                class="needs-validation" 
+                enctype="multipart/form-data"
+            >
+
+                <div class="mb-3 mt-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <input type="text" name="listing[title]" id="title" value="<%= listing.title %>"
+                        class="form-control" required/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description:</label>
+                    <textarea class="form-control" name="listing[description]" id="description" required><%= listing.description %></textarea>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="image-filename" class="form-label">Image filename:</label>
+                    <input type="text" class="form-control" name="listing[image][filename]" id="image-filename"
+                        value="<%= listing.image.filename %>" required/>
+                </div>
+
+                <div class="mb-3">
+                    <p class="form-label">Current Image: </p>
+                    <img src="<%= orignalImageUrl %>" alt="<%= listing.image.filename %>" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="image-url" class="form-label">Upload New Image:</label>
+                    <input type="file" name="listing[image][url]" id="image-url" class="form-control" />
+                </div>
+
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price:</label>
+                        <input type="number" name="listing[price]" id="price" class="form-control"
+                            value="<%= listing.price %>" required/>
+                    </div>
+
+                    <div class="mb-3 col-md-8">
+                        <label for="address" class="form-label">Address:</label>
+                        <input type="text" name="listing[address]" id="address" class="form-control"
+                            value="<%= listing.address %>" required/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="mb-3 col-md-6">
+                        <label for="city" class="form-label">City:</label>
+                        <input type="text" name="listing[city]" id="city" class="form-control"
+                            value="<%= listing.city %>" required/>
+                    </div>
+
+                    <div class="mb-3 col-md-6">
+                        <label for="state" class="form-label">State:</label>
+                        <input type="text" name="listing[state]" id="state" class="form-control"
+                            value="<%= listing.state %>" required/>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="country" class="form-label">Country:</label>
+                    <input type="text" name="listing[country]" class="form-control" id="country"
+                        value="<%= listing.country %>" required/>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn form-btn">Save</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>

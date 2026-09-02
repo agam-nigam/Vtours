@@ -1,0 +1,66 @@
+<nav class="navbar navbar-expand-md bg-body-light sticky-top plus-jakarta-sans ">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+            <i class="fa-brands fa-avianex"></i>
+            <span id="site-name">V</span>tours
+        </a>
+
+        <button class="navbar-toggler globe-btn" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+            <!-- <span class="navbar-toggler-icon"></span> -->
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+            <div class="navbar-nav mx-auto">
+                <a class="nav-link active-nav" href="/listings">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a class="nav-link active-nav" href="/listings">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>All Listings</span>
+                </a>
+
+                <% if (currUser) { %>
+                <a id="addListing" class="nav-link active-nav" href="/listings/new">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Listing</span>
+                </a>
+                <% } %>
+            </div>
+
+            <div class="nav-right d-flex align-items-center">
+                <div class="form-check form-switch host-btn form-check-reverse">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                    <label class="form-check-label me-1" for="switchCheckDefault">Include taxes</label>
+                </div>
+
+                <div id="searchContainer" class="search-container me-1">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search destinations..." />
+                    <button id="searchBtn" class="search-btn globe-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="nav-right d-flex align-items-center">
+                <% if (!currUser) { %>
+                    <a href="/users/login" class="host-btn globe-btn">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </a>
+                    <% } else { %>
+                        <a href="/users/logout" class="host-btn globe-btn">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                    <% } %>
+            </div>
+
+        </div>
+
+    </div>
+</nav>
